@@ -34,6 +34,8 @@ const kit = () => {
   return {root, legs, wings, ball, tube, cone, two, eyes, leg, four, put};
 };
 
+export {T, V, mat, kit};
+
 const MAKE = [
   // جمل
   k => { const c = '#d9a050', d = '#a8712c', l = '#efc887';
