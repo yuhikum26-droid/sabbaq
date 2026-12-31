@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سبّاق المسابقات</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
 <style>
 @font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:Lalezar;font-weight:400;font-display:swap;src:url(/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
@@ -109,6 +110,7 @@ main{flex:1;display:flex;flex-direction:column}
 .setup .row>svg{width:52px;height:42px}.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:24px;height:24px;min-height:0;accent-color:var(--ink)}
 .clk{--p:100%;--k:var(--c1);width:clamp(96px,13vw,136px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.1;background:radial-gradient(closest-side,var(--paper) 80%,#0000 81%),conic-gradient(var(--k) var(--p),#fff8 0)}.clk.hot{--k:var(--c0);color:var(--c0)}.time{justify-content:center}.clk b{font-size:clamp(40px,5vw,56px);min-width:0}.clk small{font-size:13px}.play .clk{width:88px}.play .clk b{font-size:36px}
 .dua{font:400 clamp(30px,5.4vw,62px)/1.95 Amiri,"Readex Pro",serif;max-width:20em;margin:0;text-wrap:balance}
+.dua span{display:inline-block}
 .mv{animation:fr .6s steps(8) infinite}.sp{animation:sp 2.8s steps(16) infinite}@keyframes fr{to{transform:translateX(-640px)}}@keyframes sp{to{transform:translateX(-1280px)}}
 @keyframes hop{50%{transform:translateY(-6px)}}.hop{animation:hop .7s ease-in-out infinite}
 </style>
@@ -305,7 +307,7 @@ const crowd=()=>{const e=$('#crowd');if(!e)return;const l=P();e.innerHTML=l.leng
 const top=()=>`<div class="row"><span class="note grow meta">${G.ph==='lobby'||G.ph==='dua'?nq(G.qs.length):`سؤال ${G.i+1} من ${G.qs.length}`}</span>${G.mode==='net'?`<b class="note">الرمز <span dir="ltr">${G.code}</span></b>`:''}<button id="full" class="txt">ملء الشاشة</button><button id="quit" class="txt">إنهاء</button></div>`;
 const bind=()=>{twice('#quit',quit);on('#full',()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch?.(()=>toast('ملء الشاشة غير متاح هنا.'))})};
 const answers=(x,f,tag='div')=>`<div class="ans">${x.o.map((o,j)=>`<${tag} class="a b${j} ${f?.(j)?.c||''}" data-c="${j}">${shape(j)}<span dir="auto">${esc(o)}</span>${f?.(j)?.e||''}</${tag}>`).join('')}</div>`;
-const DUA='<h1 class="big" style="font-size:clamp(24px,3.6vw,40px)">دعاء الاستفتاح</h1><p class="dua">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَهَ غَيْرُكَ</p>';
+const DUA='<h1 class="big" style="font-size:clamp(24px,3.6vw,40px)">دعاء الاستفتاح</h1><p class="dua"><span>سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ،</span> <span>وَتَبَارَكَ اسْمُكَ،</span> <span>وَتَعَالَى جَدُّكَ،</span> <span>وَلَا إِلَهَ غَيْرُكَ</span></p>';
 const phase=ph=>{clearTimeout(G.to);G.ph=ph;G.z=Date.now();G.done=false;const x=G.qs[G.i];
  if(ph==='lobby'){show('host',`<div class="wrap stage">${top()}<div class="lobby"><div id="qr"></div><div><p class="note">افتح الرابط واكتب الرمز</p><div class="num">${G.code}</div>${APP_URL?'<button id="cl">نسخ رابط الدخول</button>':''}</div></div><div class="row"><h2 class="grow" dir="auto">${esc(G.t)}</h2><span id="np"></span><button id="start" class="go">ابدأ السباق</button></div><div class="crowd" id="crowd"></div><p class="note" style="text-align:center">اضغط على لاعب لإخراجه.</p></div>`);
   const u=APP_URL+'/#join-'+G.code;if(APP_URL&&self.qrcode){const q=qrcode(0,'M');q.addData(u);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}
