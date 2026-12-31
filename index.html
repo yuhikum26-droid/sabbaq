@@ -175,6 +175,19 @@ return `<svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="i
 ${[2,0,6,1,4,7,5,3].map((a,i)=>{const[x,y,s]=at[i];return `<ellipse cx="${x+42*s}" cy="${y+61*s}" rx="${30*s}" ry="5" fill="#8c2f14" opacity=".45"/><g transform="translate(${x} ${y}) scale(${s})">${AN[a][1]}</g>`}).join('')}</svg>`};
 const Q=(q,o,k=0,s=20)=>({q,o,k:[k],s});
 const SAMPLES=[
+{id:'s-salah',t:'فقه الصلاة',qs:[
+Q('كم صلاة فرضها الله علينا في اليوم والليلة؟',['ثلاث','أربع','خمس','ست'],2,30),
+Q('إلى أين نتجه عندما نصلي؟',['إلى الكعبة','إلى المدينة المنورة','إلى المسجد الأقصى','إلى أي جهة نريد'],0,30),
+Q('ماذا نفعل قبل الصلاة لنكون على طهارة؟',['نأكل','نتوضأ','ننام','نقرأ قصة'],1,30),
+Q('كم ركعة في صلاة الفجر المفروضة؟',['أربع ركعات','ثلاث ركعات','ركعة واحدة','ركعتان'],3,30),
+Q('بماذا نبدأ الصلاة؟',['بالسجود','بالتسليم','بقول «الله أكبر»','بالتشهد'],2,30),
+Q('ما السورة التي نقرؤها في كل ركعة؟',['الإخلاص','الفاتحة','الناس','الكوثر'],1,30),
+Q('ماذا نقول في الركوع؟',['سبحان ربي العظيم','سبحان ربي الأعلى','السلام عليكم ورحمة الله','سمع الله لمن حمده'],0,30),
+Q('ماذا يقول الإمام عندما يرفع من الركوع؟',['سبحان ربي العظيم','السلام عليكم ورحمة الله','سبحان ربي الأعلى','سمع الله لمن حمده'],3,30),
+Q('ماذا نقول في السجود؟',['سبحان ربي العظيم','سمع الله لمن حمده','سبحان ربي الأعلى','السلام عليكم ورحمة الله'],2,30),
+Q('كم مرة نسجد في الركعة الواحدة؟',['مرة واحدة','مرتين','ثلاث مرات','أربع مرات'],1,30),
+Q('يجوز أن نتكلم مع أصدقائنا أثناء الصلاة.',['صح','خطأ'],1,20),
+Q('بماذا ننهي الصلاة؟',['بالتسليم','بالركوع','بتكبيرة الإحرام','بقراءة الفاتحة'],0,30)]},
 {id:'s-world',t:'حول العالم',qs:[Q('ما أكبر محيط في العالم؟',['المحيط الأطلسي','المحيط الهادئ','المحيط الهندي','المحيط المتجمد الشمالي'],1),Q('ما عاصمة اليابان؟',['كيوتو','سيول','أوساكا','طوكيو'],3),Q('في أي قارة تقع مصر في معظمها؟',['أفريقيا','آسيا','أوروبا','أمريكا الجنوبية'],0),Q('ما أعلى جبل في العالم فوق سطح البحر؟',['كليمنجارو','إيفرست','أرارات','مون بلان'],1),Q('أمستردام هي عاصمة هولندا.',['صح','خطأ'],0,10),Q('ما أكبر دولة في العالم مساحةً؟',['كندا','الصين','روسيا','البرازيل'],2),Q('أي مدينة تقع على قارتين؟',['إسطنبول','روما','دمشق','مدريد'],0)]},
 {id:'s-sci',t:'علوم وطبيعة',qs:[Q('أي كوكب هو الأقرب إلى الشمس؟',['الزهرة','المريخ','عطارد','الأرض'],2),Q('ما أسرع حيوان على اليابسة؟',['الأسد','الفهد الصياد','الحصان','الغزال'],1),Q('كم قلبًا للأخطبوط؟',['قلب واحد','قلبان','ثلاثة قلوب','أربعة قلوب'],2),Q('الخفاش من الطيور.',['صح','خطأ'],1,10),Q('ما الغاز الذي تمتصه النباتات من الهواء لصنع غذائها؟',['الأكسجين','النيتروجين','الهيليوم','ثاني أكسيد الكربون'],3),Q('كم عظمة تقريبًا في جسم الإنسان البالغ؟',['106','206','306','406'],1)]}];
 const fix=d=>({t:String(d?.t??''),u:+d?.u||0,qs:(Array.isArray(d?.qs)?d.qs:[]).slice(0,200).map(x=>({q:String(x?.q??''),o:[0,1,2,3].map(i=>String(x?.o?.[i]??'')),k:(Array.isArray(x?.k)?x.k:[]).filter(i=>i>=0&&i<4),s:+x?.s||20}))});
@@ -196,6 +209,7 @@ const twice=(id,f)=>on(id,e=>{const b=e.currentTarget;if(b.dataset.y)return f();
 $('#brand').onclick=()=>{if(view==='home'||view==='edit'||view==='setup')home();else toast('أنت داخل مسابقة.','خروج',quit)};
 const quit=()=>{self.liveOn=false;T.set('host',null);T.set('client',null);G?.room?.leave().catch(()=>{});C?.room?.leave().catch(()=>{});clearTimeout(G?.to);clearInterval(C?.w);G=C=null;home()};
 let pick=L.get('pick',Math.floor(Math.random()*8));
+const linked=()=>{const m=/^#(quiz|play)-([a-z]+)$/.exec(location.hash);return m&&SAMPLES.find(z=>z.id==='s-'+m[2])};
 const home=()=>{T.set('view',null);show('home',`<div class="scene">${scene()}</div><div class="home"><div class="wrap cols">
 <form class="join" id="jf"><h2>انضم إلى مسابقة</h2><input id="jc" class="code" inputmode="numeric" autocomplete="off" aria-label="رمز المسابقة" placeholder="000000" maxlength="6">
 <label for="jn">اسمك الأول</label><input id="jn" maxlength="16" autocomplete="off">
@@ -203,9 +217,10 @@ const home=()=>{T.set('view',null);show('home',`<div class="scene">${scene()}</d
 <button class="go">ادخل</button></form>
 ${HOST?`<section><div class="row"><h1 class="grow" style="font-size:36px">المسابقات</h1><button id="new" class="go">مسابقة جديدة</button></div><div id="res"></div><div id="lib"></div><p class="note" style="padding-top:14px">تُحفظ مسابقاتك في هذا المتصفح. لنقلها إلى جهاز آخر استخدم «نسخ الأسئلة كنص».</p></section>`:''}</div></div>`);if(!HOST){const h=$('.cols');h.style.gridTemplateColumns='minmax(0,480px)';h.style.justifyContent='center'}
  const h=/^#join-(\d{6})$/.exec(location.hash);$('#jc').value=h?h[1]:T.get('jc','');if(h){$('#jc').hidden=true;$('#jf h2').textContent='أهلًا بك في السباق'}$('#jn').value=L.get('jn','');
+ const sz=!HOST&&linked();if(sz){$('#jc').hidden=true;$('#jf h2').textContent=sz.t;$('#jf .go').textContent='ابدأ اللعب'}
  $('#jc').oninput=e=>{e.target.value=digits(e.target.value);T.set('jc',e.target.value)};$('#jn').oninput=e=>L.set('jn',e.target.value);
  $$('.pick button').forEach(b=>b.onclick=()=>{pick=+b.dataset.a;L.set('pick',pick);$$('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('#jf').onsubmit=e=>{e.preventDefault();const c=digits($('#jc').value),n=clip($('#jn').value,16);if(c.length<6)return toast('الرمز ستة أرقام.');if(!n)return toast('اكتب اسمك أولًا.');join(c,n,pick,uid())};
+ $('#jf').onsubmit=e=>{e.preventDefault();const c=digits($('#jc').value),n=clip($('#jn').value,16);if(!sz&&c.length<6)return toast('الرمز ستة أرقام.');if(!n)return toast('اكتب اسمك أولًا.');if(sz){G=make(sz,'local');G.pl.t0=player('t0',n,pick);return phase('ready')}join(c,n,pick,uid())};
  if(!HOST)return;
  on('#new',()=>{const z={id:'q'+Date.now().toString(36)+uid(),t:'',qs:[blank()]};save(z);edit(z)});
  const s=T.get('host',null);if(s&&Date.now()-s.at<72e5){$('#res').innerHTML='<div class="quiz"><b class="grow">لديك مسابقة لم تنتهِ</b><button id="resume" class="go">تابعها</button></div>';on('#resume',()=>resume(s))}
@@ -319,9 +334,9 @@ const draw=s=>{const c=C,r=s.r&&Object.hasOwn(s.r,c.id)?s.r[c.id]:null,g=+r?.[0]
  if(s.ph==='rev'){r[3]===1?beep(523,659,784):beep(300,240);return wait(r[3]===1?`صحيح! +${g}`:r[3]===0?'إجابة خاطئة':'لم تُجب في الوقت',`رصيدك ${tot} · ترتيبك ${rk}`)}
  if(s.ph==='board')return wait('ترتيبك '+rk,`رصيدك ${tot}`);
  if(s.ph==='end'){wait(rk===1?'فزت بالسباق!':'أنهيت السباق في المركز '+rk,`${tot} نقطة`);if(rk<4)beep(523,659,784,1047)}};
-addEventListener('hashchange',()=>{if(view==='home'&&/^#join-\d{6}$/.test(location.hash))home()});
+addEventListener('hashchange',()=>{if(view==='home'&&/^#(join-\d{6}|play-[a-z]+)$/.test(location.hash))home()});
 const cl=T.get('client',null),ed=lib.find(z=>z.id===T.get('view',null));
-if(cl&&Date.now()-cl.at<72e5)join(cl.code,cl.n,cl.a,cl.id);else if(HOST&&ed)edit(ed);else home();
+if(cl&&Date.now()-cl.at<72e5)join(cl.code,cl.n,cl.a,cl.id);else if(HOST&&linked()&&!T.get('host',null))setup(linked());else if(HOST&&ed)edit(ed);else home();
 }
 </script>
 </body>
