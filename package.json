@@ -10,9 +10,11 @@
     "start": "node server.js"
   },
   "dependencies": {
+    "@fontsource/amiri": "6.0.1",
     "@fontsource/lalezar": "6.0.2",
     "@fontsource/readex-pro": "6.0.2",
     "qrcode-generator": "1.4.4",
+    "three": "0.180.0",
     "ws": "8.23.4"
   }
 }

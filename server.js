@@ -3,16 +3,20 @@ import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import {WebSocketServer} from 'ws';
 
 const PORT = process.env.PORT || 3000;
 const here = f => path.join(import.meta.dirname, f);
-const read = (f, type) => ({body: fs.readFileSync(here(f)), type});
+const read = (f, type) => { const body = fs.readFileSync(here(f)); return {body, type, gz: type.startsWith('font') ? null : zlib.gzipSync(body)}; };
 const files = {'/index.html': read('index.html', 'text/html; charset=utf-8'), '/qrcode.js': read('node_modules/qrcode-generator/qrcode.js', 'text/javascript; charset=utf-8')};
-for (const [k, w] of [['lalezar', 400], ['readex-pro', 400], ['readex-pro', 600]]) for (const s of ['arabic', 'latin']) {
+for (const [k, w] of [['amiri', 400], ['lalezar', 400], ['readex-pro', 400], ['readex-pro', 600]]) for (const s of ['arabic', 'latin']) {
+  if (k === 'amiri' && s === 'latin') continue;
   const n = `${k}-${s}-${w}-normal.woff2`;
   files['/' + n] = read(`node_modules/@fontsource/${k}/files/${n}`, 'font/woff2');
 }
+files['/animals.js'] = read('animals.js', 'text/javascript; charset=utf-8');
+for (const n of ['three.module.min.js', 'three.core.min.js']) files['/' + n] = {...read('node_modules/three/build/' + n, 'text/javascript; charset=utf-8'), keep: true};
 const lan = () => Object.values(os.networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)?.address;
 
 const server = http.createServer((req, res) => {
@@ -23,7 +27,8 @@ const server = http.createServer((req, res) => {
   const f = p === '/' || p === '/host' ? files['/index.html'] : Object.hasOwn(files, p) ? files[p] : null;
   if (!f) { res.statusCode = 404; return res.end('404'); }
   res.setHeader('Content-Type', f.type);
-  res.setHeader('Cache-Control', f.type.startsWith('font') ? 'public, max-age=604800' : 'no-cache');
+  res.setHeader('Cache-Control', f.keep || f.type.startsWith('font') ? 'public, max-age=604800' : 'no-cache');
+  if (f.gz && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) { res.setHeader('Content-Encoding', 'gzip'); res.setHeader('Vary', 'Accept-Encoding'); return res.end(f.gz); }
   res.end(f.body);
 });
 
