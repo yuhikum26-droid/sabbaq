@@ -115,14 +115,14 @@ main{flex:1;display:flex;flex-direction:column}
 {
 let key;try{key=localStorage.getItem('sabbaq.key')}catch{}
 if(!key){key=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('sabbaq.key',key)}catch{}}
-self.live={join:(code,host)=>new Promise((ok,no)=>{
+self.live={join:(code,host,hold)=>new Promise((ok,no)=>{
  const peers=new Map,fs=new Set;let ws,me=null,mine={},dead=false,opened=false,wait=500,to;
  const fire=()=>fs.forEach(f=>f.h({peers:[...peers.values()]})),end=()=>{dead=true;fs.forEach(f=>f.e?.())};
  const api={peers:()=>[...peers.values()],onPeers(h,e){fs.add({h,e});setTimeout(fire)},
   async presence(p){mine={...mine,...p};if(ws.readyState===1&&me)ws.send(JSON.stringify({t:'p',p:mine}))},
   async leave(){dead=true;fs.clear();clearTimeout(to);removeEventListener('visibilitychange',back,true);ws.close()}};
  const open=()=>{const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/ws');me=null;
-  w.onopen=()=>w.send(JSON.stringify({t:'join',code,host:host?key:undefined}));
+  w.onopen=()=>w.send(JSON.stringify({t:'join',code,host:host?key:undefined,wait:hold?1:undefined}));
   w.onmessage=e=>{if(w!==ws)return;const m=JSON.parse(e.data);
    if(m.t==='in'){me=m.peer;wait=500;peers.clear();if(!opened){opened=true;ok(api)}if(Object.keys(mine).length)w.send(JSON.stringify({t:'p',p:mine}))}
    if(m.t==='p')peers.set(m.peer,{peer:m.peer,presence:m.p});if(m.t==='bye')peers.delete(m.peer);fire()};
@@ -175,7 +175,7 @@ return `<svg viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" role="i
 ${[2,0,6,1,4,7,5,3].map((a,i)=>{const[x,y,s]=at[i];return `<ellipse cx="${x+42*s}" cy="${y+61*s}" rx="${30*s}" ry="5" fill="#8c2f14" opacity=".45"/><g transform="translate(${x} ${y}) scale(${s})">${AN[a][1]}</g>`}).join('')}</svg>`};
 const Q=(q,o,k=0,s=20)=>({q,o,k:[k],s});
 const SAMPLES=[
-{id:'s-salah',t:'فقه الصلاة',qs:[
+{id:'s-salah',room:'472915',t:'فقه الصلاة',qs:[
 Q('كم صلاة فرضها الله علينا في اليوم والليلة؟',['ثلاث','أربع','خمس','ست'],2,30),
 Q('إلى أين نتجه عندما نصلي؟',['إلى الكعبة','إلى المدينة المنورة','إلى المسجد الأقصى','إلى أي جهة نريد'],0,30),
 Q('ماذا نفعل قبل الصلاة لنكون على طهارة؟',['نأكل','نتوضأ','ننام','نقرأ قصة'],1,30),
@@ -217,10 +217,10 @@ const home=()=>{T.set('view',null);show('home',`<div class="scene">${scene()}</d
 <button class="go">ادخل</button></form>
 ${HOST?`<section><div class="row"><h1 class="grow" style="font-size:36px">المسابقات</h1><button id="new" class="go">مسابقة جديدة</button></div><div id="res"></div><div id="lib"></div><p class="note" style="padding-top:14px">تُحفظ مسابقاتك في هذا المتصفح. لنقلها إلى جهاز آخر استخدم «نسخ الأسئلة كنص».</p></section>`:''}</div></div>`);if(!HOST){const h=$('.cols');h.style.gridTemplateColumns='minmax(0,480px)';h.style.justifyContent='center'}
  const h=/^#join-(\d{6})$/.exec(location.hash);$('#jc').value=h?h[1]:T.get('jc','');if(h){$('#jc').hidden=true;$('#jf h2').textContent='أهلًا بك في السباق'}$('#jn').value=L.get('jn','');
- const sz=!HOST&&linked();if(sz){$('#jc').hidden=true;$('#jf h2').textContent=sz.t;$('#jf .go').textContent='ابدأ اللعب'}
+ const sz=!HOST&&linked();if(sz){$('#jc').hidden=true;$('#jf h2').textContent=sz.t;$('#jf .go').textContent='ادخل المسابقة'}
  $('#jc').oninput=e=>{e.target.value=digits(e.target.value);T.set('jc',e.target.value)};$('#jn').oninput=e=>L.set('jn',e.target.value);
  $$('.pick button').forEach(b=>b.onclick=()=>{pick=+b.dataset.a;L.set('pick',pick);$$('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
- $('#jf').onsubmit=e=>{e.preventDefault();const c=digits($('#jc').value),n=clip($('#jn').value,16);if(!sz&&c.length<6)return toast('الرمز ستة أرقام.');if(!n)return toast('اكتب اسمك أولًا.');if(sz){G=make(sz,'local');G.pl.t0=player('t0',n,pick);return phase('ready')}join(c,n,pick,uid())};
+ $('#jf').onsubmit=e=>{e.preventDefault();const c=digits($('#jc').value),n=clip($('#jn').value,16);if(!sz&&c.length<6)return toast('الرمز ستة أرقام.');if(!n)return toast('اكتب اسمك أولًا.');if(sz)return join(sz.room,n,pick,uid(),sz.id);join(c,n,pick,uid())};
  if(!HOST)return;
  on('#new',()=>{const z={id:'q'+Date.now().toString(36)+uid(),t:'',qs:[blank()]};save(z);edit(z)});
  const s=T.get('host',null);if(s&&Date.now()-s.at<72e5){$('#res').innerHTML='<div class="quiz"><b class="grow">لديك مسابقة لم تنتهِ</b><button id="resume" class="go">تابعها</button></div>';on('#resume',()=>resume(s))}
@@ -263,9 +263,9 @@ const setup=z=>{const mix=L.get('mix',false);show('setup',`<div class="wrap stag
  on('#ta',()=>{const f=[0,1,2,3,4,5,6,7].find(a=>!teams.some(t=>t.a===a));teams.push({n:'فريق '+AN[f][0],a:f});dt()});
  $('#mix').onchange=e=>L.set('mix',e.target.checked);on('#back',home);
  on('#loc',()=>{G=make(z,'local');teams.forEach((t,i)=>G.pl['t'+i]=player('t'+i,clip(t.n,16)||'فريق '+(i+1),t.a));phase('ready')});
- on('#net',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='جارٍ فتح الغرفة…';const r=await connect(String(100000+Math.floor(Math.random()*9e5)),true);if(view!=='setup'){r?.room.leave();return}if(!r){b.disabled=false;b.textContent='افتح غرفة برمز';return}G=make(z,'net');Object.assign(G,r);listen();phase('lobby')})};
+ on('#net',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='جارٍ فتح الغرفة…';const r=await connect(z.room||String(100000+Math.floor(Math.random()*9e5)),true);if(view!=='setup'){r?.room.leave();return}if(!r){b.disabled=false;b.textContent='افتح غرفة برمز';return}G=make(z,'net');Object.assign(G,r);listen();phase('lobby')})};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const connect=async(code,host)=>{try{if(host)self.liveOn=true;return{code,room:await live.join(code,host)}}catch(e){toast(e===4404?'لا توجد مسابقة بهذا الرمز. تأكد من الأرقام.':e===4403?'اكتمل عدد اللاعبين في هذه الغرفة.':'تعذّر الاتصال. تحقق من الإنترنت وجرّب مرة أخرى.');return null}};
+const connect=async(code,host,hold)=>{try{if(host)self.liveOn=true;return{code,room:await live.join(code,host,hold)}}catch(e){toast(e===4404?'لا توجد مسابقة بهذا الرمز. تأكد من الأرقام.':e===4409?'هذه المسابقة مفتوحة على جهاز آخر. أنهها هناك، ثم انتظر دقيقة.':e===4403?'اكتمل عدد اللاعبين في هذه الغرفة.':'تعذّر الاتصال. تحقق من الإنترنت وجرّب مرة أخرى.');return null}};
 let G=null,C=null;
 const player=(id,n,a)=>({id,n,a,tot:0,prev:0,st:0,gain:0,ok:null,on:true});
 const make=(z,mode)=>{let qs=ready(z);if(L.get('mix',false)){shuf(qs);qs.forEach(x=>{const p=shuf(x.o.map((_,i)=>i));x.k=x.k.map(i=>p.indexOf(i));x.o=p.map(i=>x.o[i])})}return{src:z,t:clip(z.t,80)||'مسابقة',mode,qs,i:0,ph:'',pl:{},ans:{},hist:[],ban:[],hid:uid()}};
@@ -313,12 +313,13 @@ ${many?`<div class="teams">${l.map(p=>`<div class="team" data-id="${p.id}">${an(
 <div class="row" style="justify-content:center"><button id="again" class="go">العبوا مرة أخرى</button><button id="out">الرئيسية</button></div></div>`);beep(523,659,784,1047);
   on('#out',quit);on('#again',()=>{const o=G,n=make(o.src,o.mode);n.room=o.room;n.code=o.code;n.ban=o.ban;n.hid=o.hid;P().filter(p=>p.on).forEach(p=>n.pl[p.id]=player(p.id,p.n,p.a));G=n;if(n.mode==='net')listen();phase(n.mode==='net'?'lobby':'ready')})}
  bind();tell();stash()};
-const join=async(code,n,a,id)=>{show('client',`<div class="wrap stage"><div class="mid">${an(a,'hop').replace('<svg','<svg width="150"')}<h1 class="big">جارٍ الدخول…</h1></div></div>`);
- const r=await connect(code);if(!r)return home();const c=C={...r,n,a,id,last:null,host:null,t:Date.now()};T.set('client',{code,n,a,id,at:Date.now()});
+const alone=()=>{const c=C,z=SAMPLES.find(x=>x.id===c.sz);c.room.leave().catch(()=>{});clearInterval(c.w);C=null;T.set('client',null);G=make(z,'local');G.pl.t0=player('t0',c.n,c.a);phase('ready')};
+const join=async(code,n,a,id,sz)=>{show('client',`<div class="wrap stage"><div class="mid">${an(a,'hop').replace('<svg','<svg width="150"')}<h1 class="big">جارٍ الدخول…</h1></div></div>`);
+ const r=await connect(code,false,!!sz);if(!r)return home();const c=C={...r,n,a,id,sz,last:null,host:null,t:Date.now()};T.set('client',{code,n,a,id,sz,at:Date.now()});
  c.room.presence({p:{id,n,a}}).catch(()=>{});
- const see=()=>{if(C!==c)return;const hs=c.room.peers().filter(x=>x.presence?.st&&typeof x.presence.st==='object'),h=hs.filter(x=>!c.host||x.presence.st.h===c.host).sort((a,b)=>(+b.presence.st.z||0)-(+a.presence.st.z||0))[0];
+ const see=()=>{if(C!==c)return;const hs=c.room.peers().filter(x=>x.presence?.st&&typeof x.presence.st==='object'),own=hs.filter(x=>x.presence.st.h===c.host),h=(own.length?own:hs).sort((a,b)=>(+b.presence.st.z||0)-(+a.presence.st.z||0))[0];
   if(h){c.host=h.presence.st.h;c.gone=0;if(h.presence.st!==c.last){c.last=h.presence.st;draw(c.last)}}
-  else{c.gone||=Date.now();if(Date.now()-c.gone>7000&&!c.lost){c.lost=true;c.last=null;wait(c.host?'انقطع اتصال المضيف':'لا توجد مسابقة بهذا الرمز',c.host?'ستعود تلقائيًا إن رجع.':'تأكد من الرمز، أو انتظر حتى يفتح المضيف الغرفة.')}}
+  else{c.gone||=Date.now();if(Date.now()-c.gone>(sz&&!c.host?900:7000)&&!c.lost){c.lost=true;c.last=null;if(sz){wait('بانتظار المعلم','ستدخل تلقائيًا عندما يفتح المسابقة.');$('#quit').insertAdjacentHTML('beforebegin','<button id="alone">العب وحدي الآن</button>');return on('#alone',alone)}wait(c.host?'انقطع اتصال المضيف':'لا توجد مسابقة بهذا الرمز',c.host?'ستعود تلقائيًا إن رجع.':'تأكد من الرمز، أو انتظر حتى يفتح المضيف الغرفة.')}}
   if(h)c.lost=false};
  c.room.onPeers(see,()=>{if(C===c)wait('انقطع الاتصال','أعد فتح الصفحة للمتابعة.')});c.w=setInterval(see,1000)};
 const wait=(h,p)=>{show('client',`<div class="wrap stage"><div class="mid">${an(C.a,'hop').replace('<svg','<svg width="150"')}<h1 class="big">${esc(h)}</h1><p dir="auto">${esc(p)}</p></div><button id="quit" class="txt">خروج</button></div>`);twice('#quit',quit)};
@@ -336,7 +337,7 @@ const draw=s=>{const c=C,r=s.r&&Object.hasOwn(s.r,c.id)?s.r[c.id]:null,g=+r?.[0]
  if(s.ph==='end'){wait(rk===1?'فزت بالسباق!':'أنهيت السباق في المركز '+rk,`${tot} نقطة`);if(rk<4)beep(523,659,784,1047)}};
 addEventListener('hashchange',()=>{if(view==='home'&&/^#(join-\d{6}|play-[a-z]+)$/.test(location.hash))home()});
 const cl=T.get('client',null),ed=lib.find(z=>z.id===T.get('view',null));
-if(cl&&Date.now()-cl.at<72e5)join(cl.code,cl.n,cl.a,cl.id);else if(HOST&&linked()&&!T.get('host',null))setup(linked());else if(HOST&&ed)edit(ed);else home();
+if(cl&&Date.now()-cl.at<72e5)join(cl.code,cl.n,cl.a,cl.id,cl.sz);else if(HOST&&linked()&&!T.get('host',null))setup(linked());else if(HOST&&ed)edit(ed);else home();
 }
 </script>
 </body>

@@ -51,12 +51,12 @@ wss.on('connection', ws => {
       let r = rooms.get(code);
       if (m.host) {
         const key = String(m.host).slice(0, 80);
-        if (r && r.key !== key) return ws.close(4409);
+        if (r && r.key !== key) { if (r.host || (r.key && Date.now() - r.gone < 60e3)) return ws.close(4409); r.key = key; }
         if (!r) { if (rooms.size >= MAX_ROOMS) return ws.close(4503); rooms.set(code, r = {key, host: null, players: new Map(), gone: 0}); }
         const old = r.host; r.host = {ws, peer, p: {}}; r.gone = 0; host = true;
         if (old) { r.players.forEach(x => send(x.ws, {t: 'bye', peer: old.peer})); old.ws.close(4410); }
       } else {
-        if (!r) return ws.close(4404);
+        if (!r) { if (!m.wait || rooms.size >= MAX_ROOMS) return ws.close(4404); rooms.set(code, r = {key: null, host: null, players: new Map(), gone: Date.now()}); }
         if (r.players.size >= MAX_PLAYERS) return ws.close(4403);
         r.players.set(peer, {ws, peer, p: {}});
       }
