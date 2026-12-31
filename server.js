@@ -1,0 +1,92 @@
+// سبّاق: خادم صغير يوصل المضيف باللاعبين. لا يحفظ أي شيء على القرص.
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {WebSocketServer} from 'ws';
+
+const PORT = process.env.PORT || 3000;
+const here = f => path.join(import.meta.dirname, f);
+const read = (f, type) => ({body: fs.readFileSync(here(f)), type});
+const files = {'/index.html': read('index.html', 'text/html; charset=utf-8'), '/qrcode.js': read('node_modules/qrcode-generator/qrcode.js', 'text/javascript; charset=utf-8')};
+for (const [k, w] of [['lalezar', 400], ['readex-pro', 400], ['readex-pro', 600]]) for (const s of ['arabic', 'latin']) {
+  const n = `${k}-${s}-${w}-normal.woff2`;
+  files['/' + n] = read(`node_modules/@fontsource/${k}/files/${n}`, 'font/woff2');
+}
+const lan = () => Object.values(os.networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)?.address;
+
+const server = http.createServer((req, res) => {
+  const p = req.url.split('?')[0];
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  if (p === '/lan') return res.end(lan() ? `http://${lan()}:${PORT}` : '');
+  const f = p === '/' || p === '/host' ? files['/index.html'] : Object.hasOwn(files, p) ? files[p] : null;
+  if (!f) { res.statusCode = 404; return res.end('404'); }
+  res.setHeader('Content-Type', f.type);
+  res.setHeader('Cache-Control', f.type.startsWith('font') ? 'public, max-age=604800' : 'no-cache');
+  res.end(f.body);
+});
+
+// غرفة = {key, host, players, gone}. اللاعب لا يرى بيانات غيره من اللاعبين: كل شيء يمر عبر المضيف.
+const rooms = new Map();
+const MAX_ROOMS = 500, MAX_PLAYERS = 60, KEEP = 30 * 60e3;
+let next = 0;
+const send = (ws, m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+
+const wss = new WebSocketServer({server, path: '/ws', maxPayload: 16384});
+wss.on('connection', ws => {
+  let room = null, host = false, n = 0;
+  const peer = 'p' + (++next), budget = setInterval(() => { n = 0; }, 1000);
+  const hello = setTimeout(() => { if (!room) ws.close(); }, 10000);
+  ws.alive = true;
+  ws.on('error', () => {});
+  ws.on('message', raw => {
+    ws.alive = true;
+    if (++n > 40) return ws.close(4429);
+    let m; try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m !== 'object') return;
+    if (!room) {
+      const code = String(m.code);
+      if (m.t !== 'join' || !/^\d{6}$/.test(code)) return ws.close(4400);
+      let r = rooms.get(code);
+      if (m.host) {
+        const key = String(m.host).slice(0, 80);
+        if (r && r.key !== key) return ws.close(4409);
+        if (!r) { if (rooms.size >= MAX_ROOMS) return ws.close(4503); rooms.set(code, r = {key, host: null, players: new Map(), gone: 0}); }
+        const old = r.host; r.host = {ws, peer, p: {}}; r.gone = 0; host = true;
+        if (old) { r.players.forEach(x => send(x.ws, {t: 'bye', peer: old.peer})); old.ws.close(4410); }
+      } else {
+        if (!r) return ws.close(4404);
+        if (r.players.size >= MAX_PLAYERS) return ws.close(4403);
+        r.players.set(peer, {ws, peer, p: {}});
+      }
+      room = r; send(ws, {t: 'in', peer});
+      if (host) r.players.forEach(x => send(ws, {t: 'p', peer: x.peer, p: x.p}));
+      else if (r.host) send(ws, {t: 'p', peer: r.host.peer, p: r.host.p});
+      return;
+    }
+    if (m.t !== 'p' || !m.p || typeof m.p !== 'object') return;
+    if (host) {
+      if (room.host?.ws !== ws) return;
+      room.host.p = {st: m.p.st};
+      room.players.forEach(x => send(x.ws, {t: 'p', peer, p: room.host.p}));
+    } else {
+      const me = room.players.get(peer); if (!me) return;
+      me.p = {p: m.p.p, ans: m.p.ans};
+      send(room.host?.ws, {t: 'p', peer, p: me.p});
+    }
+  });
+  ws.on('pong', () => { ws.alive = true; });
+  ws.on('close', () => {
+    clearInterval(budget); clearTimeout(hello);
+    if (!room) return;
+    if (host) { if (room.host?.ws === ws) { room.host = null; room.gone = Date.now(); room.players.forEach(x => send(x.ws, {t: 'bye', peer})); } }
+    else if (room.players.delete(peer)) send(room.host?.ws, {t: 'bye', peer});
+  });
+});
+setInterval(() => {
+  for (const ws of wss.clients) { if (!ws.alive) ws.terminate(); else { ws.alive = false; ws.ping(); } }
+  for (const [c, r] of rooms) if (r.gone && Date.now() - r.gone > KEEP) { r.players.forEach(x => x.ws.close(4404)); rooms.delete(c); }
+}, 15000);
+
+server.listen(PORT, () => console.log(`سبّاق يعمل:\n  المعلم:  http://localhost:${PORT}/host\n  الطلاب:  ${lan() ? `http://${lan()}:${PORT}` : ''}`));
