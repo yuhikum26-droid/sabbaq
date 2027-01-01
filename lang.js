@@ -47,6 +47,8 @@ const UI = `
 الجلوس|Zitten|Sitting
 الكعبة|De Kaaba|The Kaaba
 ماء الوضوء|Water voor woedoe|Water for wudu
+الكرة الأرضية|Wereldbol|Globe
+كوكب|Planeet|Planet
 أضف سؤالًا واحدًا على الأقل.|Voeg minstens één vraag toe.|Add at least one question.
 نص السؤال فارغ|de vraag is leeg|the question is empty
 يحتاج إلى خيارين على الأقل|er zijn minstens twee antwoorden nodig|at least two answers are needed
@@ -148,6 +150,29 @@ const UI = `
 أضف الطالب|Leerling toevoegen|Add student
 الرقم السري|Geheim nummer|Secret number
 رقم جديد|Nieuw nummer|New number
+الخصوصية|Privacy|Privacy
+صفحة الطلاب|Pagina voor leerlingen|Student page
+رقمك السري|Je geheime nummer|Your secret number
+إن كان لك حساب|als je een account hebt|if you have an account
+مجاني، بلا إعلانات ولا تتبّع.|Gratis, zonder advertenties of tracking.|Free, with no ads or tracking.
+أهلًا بك|Welkom|Welcome
+اختر مسابقة وابدأ، أو اصنع واحدة جديدة.|Kies een quiz en start, of maak een nieuwe.|Pick a quiz and start, or make a new one.
+الطلاب|Leerlingen|Students
+مسابقات مسجّلة|Gespeelde quizzen|Quizzes played
+الأعلى نقاطًا|Meeste punten|Top scorer
+مسابقاتك|Jouw quizzen|Your quizzes
+مسابقات جاهزة|Kant-en-klare quizzen|Ready-made quizzes
+لم تصنع مسابقة بعد. ابدأ من الصفر، أو انسخ واحدة جاهزة وعدّلها.|Je hebt nog geen quiz gemaakt. Begin met een lege quiz of kopieer een voorbeeld en pas het aan.|You have not made a quiz yet. Start from scratch, or copy a ready-made one and edit it.
+ماذا يكتب الطالب؟|Wat vult een leerling in?|What does a student enter?
+اسمه الأول، ورقمه السري إن كان له حساب. لا نطلب بريدًا ولا هاتفًا ولا صورة.|Een voornaam, en een geheim nummer als er een account is. We vragen geen e-mailadres, telefoonnummer of foto.|A first name, and a secret number if they have an account. We do not ask for an email, phone number or photo.
+أين تذهب البيانات؟|Waar gaan de gegevens heen?|Where does the data go?
+يمرّ الاسم والإجابات عبر الخادم إلى شاشة المعلم أثناء المسابقة فقط، ولا يحفظها الخادم.|Naam en antwoorden gaan alleen tijdens de quiz via de server naar het scherm van de leraar. De server bewaart ze niet.|The name and answers pass through the server to the teacher’s screen only during the quiz. The server does not store them.
+يحفظ متصفح المعلم قائمة الطلاب ونتائجهم على جهازه، ويستطيع حذفها متى شاء.|De browser van de leraar bewaart de leerlingenlijst en resultaten op het eigen apparaat. De leraar kan die altijd verwijderen.|The teacher’s browser keeps the student list and results on their own device. The teacher can delete them at any time.
+من يرى الاسم؟|Wie ziet de naam?|Who sees the name?
+يظهر الاسم والترتيب على شاشة المعلم، فيراهما من يشاهد تلك الشاشة.|Naam en plaats staan op het scherm van de leraar. Iedereen die dat scherm ziet, ziet ze ook.|The name and ranking appear on the teacher’s screen, so anyone watching that screen can see them.
+الإعلانات والتتبع|Advertenties en tracking|Ads and tracking
+لا إعلانات ولا أدوات تتبّع. ملف تعريف الارتباط الوحيد هو لدخول المعلم.|Geen advertenties en geen tracking. De enige cookie is voor het inloggen van de leraar.|No ads and no tracking. The only cookie is for the teacher sign-in.
+تستضيف الموقع شركة Render، وقد تسجّل عناوين الإنترنت لأسباب تقنية.|De site draait bij Render, dat om technische redenen IP-adressen kan vastleggen.|The site is hosted by Render, which may log IP addresses for technical reasons.
 أضف|Toevoegen|Add
 اسم الطالب، أو عدة أسماء: كل اسم في سطر|Naam van de leerling, of meer namen: één per regel|Student name, or several names: one per line
 رقم سري واحد للجميع|Eén geheim nummer voor iedereen|One secret number for everyone

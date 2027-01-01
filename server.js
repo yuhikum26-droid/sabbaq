@@ -18,6 +18,9 @@ for (const [k, w] of [['amiri', 400], ['lalezar', 400], ['readex-pro', 400], ['r
 }
 for (const n of ['animals.js', 'scenes.js', 'lang.js']) files['/' + n] = read(n, 'text/javascript; charset=utf-8');
 for (const n of ['three.module.min.js', 'three.core.min.js']) files['/' + n] = {...read('node_modules/three/build/' + n, 'text/javascript; charset=utf-8'), keep: true};
+files['/style.css'] = read('style.css', 'text/css; charset=utf-8');
+for (const n of ['icon.png', 'share.png']) if (fs.existsSync(here(n))) files['/' + n] = {body: fs.readFileSync(here(n)), type: 'image/png', keep: true};
+files['/manifest.json'] = {type: 'application/manifest+json', body: JSON.stringify({name: 'سبّاق', short_name: 'سبّاق', start_url: '/', display: 'standalone', background_color: '#ffc533', theme_color: '#ffc533', icons: [{src: '/icon.png', sizes: '512x512', type: 'image/png', purpose: 'any'}]})};
 const lan = () => Object.values(os.networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)?.address;
 
 // حساب المعلم: اسم المستخدم وكلمة السر من متغيرات البيئة ADMIN_USER و ADMIN_PASSWORD. بلا كلمة سر تبقى صفحة المعلم مفتوحة.
