@@ -126,7 +126,23 @@ const UI = `
 الاسم أو كلمة السر غير صحيحة.|Naam of wachtwoord klopt niet.|Wrong name or password.
 تعذّر الاتصال. جرّب مرة أخرى.|Geen verbinding. Probeer het opnieuw.|Could not connect. Try again.
 نسخ القائمة|Lijst kopiëren|Copy list
-لكل طالب اسم ورقم سري من أربعة أرقام يكتبهما عند الدخول. تُجمع نقاطه من كل المسابقات. القائمة محفوظة في هذا المتصفح فقط، وليست على الإنترنت.|Elke leerling heeft een naam en een geheim nummer van vier cijfers om mee te doen. De punten van alle quizzen worden opgeteld. De lijst staat alleen in deze browser, niet op internet.|Each student has a name and a four-digit secret number to join with. Points from all quizzes are added up. The list is kept only in this browser, not on the internet.
+لكل طالب اسم ورقم سري من أربعة أرقام يكتبهما عند الدخول. تُحفظ إجاباته ونقاطه من كل مسابقة. كل شيء محفوظ في هذا المتصفح فقط، وليس على الإنترنت، فاحفظ نسخة من وقت لآخر.|Elke leerling heeft een naam en een geheim nummer van vier cijfers om mee te doen. De antwoorden en punten van elke quiz worden bewaard. Alles staat alleen in deze browser, niet op internet, dus maak af en toe een back-up.|Each student has a name and a four-digit secret number to join with. Answers and points from every quiz are saved. Everything is kept only in this browser, not on the internet, so save a backup now and then.
+جدول النتائج|Resultaten (Excel)|Results table
+حفظ نسخة|Back-up maken|Save backup
+استرجاع نسخة|Back-up terugzetten|Restore backup
+الإجابات والدرجات|Antwoorden en scores|Answers and scores
+مجموع النقاط|Totaal punten|Total points
+عدد المسابقات|Aantal quizzen|Number of quizzes
+إجابات صحيحة|Goede antwoorden|Correct answers
+لم يُجب|Niet beantwoord|No answer
+الصواب:|Goed was:|Correct:
+لا توجد نتائج بعد.|Nog geen resultaten.|No results yet.
+لا توجد نتائج بعد. تظهر هنا بعد أول مسابقة يلعبها بحسابه.|Nog geen resultaten. Ze verschijnen hier na de eerste quiz met dit account.|No results yet. They appear here after the first quiz played with this account.
+حُفظت النسخة في مجلد التنزيلات.|Back-up opgeslagen in je map Downloads.|Backup saved in your Downloads folder.
+هذا الملف ليس نسخة من البرنامج.|Dit bestand is geen back-up van dit programma.|This file is not a backup from this program.
+سيستبدل الملف القائمة والنتائج الحالية.|Het bestand vervangt de huidige lijst en resultaten.|The file will replace the current list and results.
+استبدل|Vervangen|Replace
+تم الاسترجاع.|Teruggezet.|Restored.
 اسمح بالدخول للطلاب المسجلين فقط|Laat alleen leerlingen met een account toe|Only let registered students in
 اسم الطالب|Naam van de leerling|Student name
 أضف الطالب|Leerling toevoegen|Add student
@@ -223,6 +239,7 @@ const UI = `
 {} إجابات متتالية|{1} goede antwoorden op rij|{1} correct answers in a row
 {} إجابة متتالية|{1} goede antwoorden op rij|{1} correct answers in a row
 إخراج {}|{1} verwijderen|Remove {1}
+{} من {}|{1} van {2}|{1} of {2}
 {} +{}|{1} +{2}|{1} +{2}
 ، {}|, {1}|, {1}
 {}: {}|{1}: {2}|{1}: {2}`;
