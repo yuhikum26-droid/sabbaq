@@ -151,6 +151,39 @@ const UI = `
 الرقم السري|Geheim nummer|Secret number
 رقم جديد|Nieuw nummer|New number
 الخصوصية|Privacy|Privacy
+اختر الإجابة|Kies het antwoord|Pick the answer
+اختر الإجابة الصحيحة بسرعة.|Kies snel het goede antwoord.|Pick the right answer, fast.
+صح أم خطأ؟|Waar of niet waar?|True or false?
+هل الجملة صحيحة؟|Klopt deze zin?|Is the sentence true?
+خمّن الرقم|Raad het getal|Guess the number
+حرّك الشريط. كلما اقتربت زادت نقاطك.|Verschuif de balk. Hoe dichterbij, hoe meer punten.|Move the slider. The closer you get, the more points.
+رتّب|Op volgorde|Put in order
+اضغط الإجابات بالترتيب من الأول إلى الأخير.|Tik de antwoorden aan, van eerste naar laatste.|Tap the answers from first to last.
+الصورة المخفية|De verborgen foto|Hidden picture
+تنكشف الصورة شيئًا فشيئًا. من يعرفها أولًا؟|De foto komt stukje bij beetje tevoorschijn. Wie ziet het als eerste?|The picture appears bit by bit. Who spots it first?
+نقاط مضاعفة|Dubbele punten|Double points
+أقل|Minder|Less
+أكثر|Meer|More
+إجابتك|Jouw antwoord|Your answer
+أرسل إجابتي|Verstuur mijn antwoord|Send my answer
+تم|Klaar|Done
+نوع السؤال|Soort vraag|Question type
+الإجابة|Antwoord|Answer
+أصغر رقم|Laagste getal|Lowest number
+أكبر رقم|Hoogste getal|Highest number
+الوحدة|Eenheid|Unit
+الرقم الدقيق فقط يُحسب صحيحًا|Alleen het exacte getal telt als goed|Only the exact number counts as correct
+الخطوة 1|Stap 1|Step 1
+الخطوة 2|Stap 2|Step 2
+الخطوة 3|Stap 3|Step 3
+الخطوة 4|Stap 4|Step 4
+اكتب الخطوات بترتيبها الصحيح. يخلطها البرنامج على هواتف الطلاب.|Typ de stappen in de goede volgorde. Op de telefoons staan ze door elkaar.|Type the steps in the right order. They are shuffled on the students’ phones.
+اكتب إجابة بين أصغر رقم وأكبر رقم|het antwoord moet tussen het laagste en hoogste getal liggen|the answer must be between the lowest and highest number
+يحتاج إلى ثلاث خطوات على الأقل|er zijn minstens drie stappen nodig|at least three steps are needed
+اختر الصورة المخفية|kies de verborgen foto|choose the hidden picture
+اقتربت!|Bijna!|So close!
+اقتربتم كثيرًا!|Jullie zaten er dichtbij!|You were all so close!
+؟|?|?
 أبطال الصف|Kampioenen van de klas|Class champions
 رابط الطلاب|Link voor leerlingen|Student link
 نُسخ رابط الطلاب.|Link voor leerlingen gekopieerd.|Student link copied.
@@ -301,6 +334,8 @@ const UI = `
 اسم الفريق {}|Naam van team {1}|Name of team {1}
 {} ثانية|{1} seconden|{1} seconds
 أجاب {} من {}|{1} van {2} beantwoord|{1} of {2} answered
+أصاب {} من {} · الأقرب: {}|{1} van {2} goed · Dichtstbij: {3}|{1} of {2} correct · Closest: {3}
+ما شاء الله، أصاب الجميع! · الأقرب: {}|Ma sha Allah, iedereen goed! · Dichtstbij: {1}|Ma sha Allah, everyone got it! · Closest: {1}
 أصاب {} من {} · الأسرع: {}|{1} van {2} goed · Snelste: {3}|{1} of {2} correct · Fastest: {3}
 ما شاء الله، أصاب الجميع! · الأسرع: {}|Ma sha Allah, iedereen goed! · Snelste: {1}|Ma sha Allah, everyone got it! · Fastest: {1}
 وخلفهم {} آخرون|En nog {1} anderen|And {1} more behind them
@@ -437,6 +472,37 @@ const QZ = `
 قلبان|Twee harten|Two hearts
 ثلاثة قلوب|Drie harten|Three hearts
 أربعة قلوب|Vier harten|Four hearts
+رتّب أعمال الوضوء.|Zet de stappen van de woedoe op volgorde.|Put the steps of wudu in order.
+غسل الوجه|Het gezicht wassen|Washing the face
+غسل اليدين إلى المرفقين|De armen tot de ellebogen wassen|Washing the arms to the elbows
+مسح الرأس|Over het hoofd vegen|Wiping the head
+غسل القدمين|De voeten wassen|Washing the feet
+ماذا ترى في الصورة؟|Wat zie je op de foto?|What do you see in the picture?
+المسجد النبوي|De moskee van de Profeet|The Prophet’s Mosque
+مسجد قباء|De Quba-moskee|Quba Mosque
+كم ركعة مفروضة نصلي في اليوم والليلة؟|Hoeveel verplichte rak‘aat bidden we per dag en nacht?|How many obligatory rak‘ahs do we pray each day and night?
+صلاة المغرب ثلاث ركعات.|Het maghrib-gebed heeft drie rak‘aat.|The Maghrib prayer has three rak‘ahs.
+رتّب الصلوات من أول النهار.|Zet de gebeden op volgorde, vanaf het begin van de dag.|Put the prayers in order from the start of the day.
+الفجر|Fajr|Fajr
+الظهر|Dhohr|Dhuhr
+العصر|Asr|Asr
+المغرب|Maghrib|Maghrib
+كم بالمئة من سطح الأرض يغطيه الماء؟|Hoeveel procent van het aardoppervlak is water?|What percentage of the Earth’s surface is water?
+رتّب من الأصغر إلى الأكبر.|Zet op volgorde van klein naar groot.|Put in order from smallest to largest.
+مدينة|Stad|City
+دولة|Land|Country
+قارة|Werelddeel|Continent
+أي كوكب يختبئ في الصورة؟|Welke planeet zit verstopt in de foto?|Which planet is hiding in the picture?
+زحل|Saturnus|Saturn
+كم بالمئة تقريبًا من جسم الإنسان البالغ ماء؟|Hoeveel procent van een volwassen lichaam is ongeveer water?|About what percentage of an adult’s body is water?
+رتّب مراحل حياة الفراشة.|Zet het leven van de vlinder op volgorde.|Put the stages of a butterfly’s life in order.
+بيضة|Ei|Egg
+يرقة|Rups|Caterpillar
+شرنقة|Pop|Chrysalis
+فراشة|Vlinder|Butterfly
+الكعبة|De Kaaba|The Kaaba
+المسجد الأقصى|De Al-Aqsa-moskee|Al-Aqsa Mosque
+الكرة الأرضية|De aarde|The Earth
 الخفاش من الطيور.|Een vleermuis is een vogel.|A bat is a bird.
 ما الغاز الذي تمتصه النباتات من الهواء لصنع غذائها؟|Welk gas halen planten uit de lucht om hun voedsel te maken?|Which gas do plants take from the air to make their food?
 الأكسجين|Zuurstof|Oxygen
