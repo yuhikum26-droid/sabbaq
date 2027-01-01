@@ -15,6 +15,7 @@
     "@fontsource/readex-pro": "6.0.2",
     "qrcode-generator": "1.4.4",
     "three": "0.180.0",
-    "ws": "8.23.4"
+    "ws": "8.23.4",
+    "pg": "8.23.1"
   }
 }

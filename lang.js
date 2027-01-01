@@ -151,6 +151,64 @@ const UI = `
 الرقم السري|Geheim nummer|Secret number
 رقم جديد|Nieuw nummer|New number
 الخصوصية|Privacy|Privacy
+أبطال الصف|Kampioenen van de klas|Class champions
+رابط الطلاب|Link voor leerlingen|Student link
+نُسخ رابط الطلاب.|Link voor leerlingen gekopieerd.|Student link copied.
+ابدأ من الصفر، أو انسخ واحدة جاهزة وعدّلها.|Begin met een lege quiz of kopieer een voorbeeld en pas het aan.|Start from scratch, or copy a ready-made one and edit it.
+امسح الرمز بكاميرا الهاتف، أو افتح العنوان|Scan de code met je telefoon, of ga naar|Scan the code with your phone, or go to
+واكتب الرمز|en vul de code in|and enter the code
+إرسال عبر واتساب|Delen via WhatsApp|Share on WhatsApp
+انضم إلى المسابقة|Doe mee met de quiz|Join the quiz
+المركز|Plaats|Place
+طباعة الشهادات|Certificaten afdrukken|Print certificates
+شهادة تقدير|Certificaat|Certificate
+تُمنح هذه الشهادة إلى|Dit certificaat is voor|This certificate is awarded to
+للمشاركة في مسابقة|voor deelname aan de quiz|for taking part in the quiz
+توقيع المعلم|Handtekening leraar|Teacher’s signature
+جارٍ الحفظ في حسابك…|Wordt bewaard in je account…|Saving to your account…
+محفوظ في حسابك|Bewaard in je account|Saved to your account
+تعذّر تحميل حسابك. تعمل الآن بالنسخة المحفوظة في هذا المتصفح.|Je account kon niet worden geladen. Je werkt nu met de kopie in deze browser.|Your account could not be loaded. You are now using the copy in this browser.
+لم يُحفظ آخر تعديل بعد. تحقق من الإنترنت ثم جرّب مرة أخرى.|Je laatste wijziging is nog niet bewaard. Controleer je internet en probeer het opnieuw.|Your last change is not saved yet. Check your internet and try again.
+اكتب عنوان إيميل صحيحًا.|Vul een geldig e-mailadres in.|Enter a valid email address.
+كلمة السر ثمانية أحرف على الأقل.|Het wachtwoord heeft minstens acht tekens.|The password needs at least eight characters.
+كلمة السر الحالية غير صحيحة.|Het huidige wachtwoord klopt niet.|The current password is wrong.
+كلمة السر غير صحيحة.|Het wachtwoord klopt niet.|The password is wrong.
+انتهى هذا الرابط أو استُعمل من قبل. اطلب رابطًا جديدًا.|Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.|This link has expired or was already used. Ask for a new one.
+لهذا الإيميل حساب من قبل. سجّل الدخول.|Er is al een account met dit e-mailadres. Log in.|There is already an account with this email. Sign in.
+محاولات كثيرة. انتظر قليلًا ثم جرّب.|Te veel pogingen. Wacht even en probeer het opnieuw.|Too many attempts. Wait a while and try again.
+إظهار|Tonen|Show
+إخفاء|Verbergen|Hide
+حسابي|Mijn account|My account
+الإيميل|E-mailadres|Email
+مسابقاتك وطلابك ونتائجهم محفوظة في هذا الحساب، وتجدها على أي جهاز تدخل منه.|Je quizzen, leerlingen en hun resultaten staan in dit account. Je vindt ze terug op elk apparaat waarop je inlogt.|Your quizzes, students and their results are saved in this account. You will find them on any device you sign in on.
+تغيير كلمة السر|Wachtwoord wijzigen|Change password
+كلمة السر الحالية|Huidig wachtwoord|Current password
+كلمة السر الجديدة|Nieuw wachtwoord|New password
+غيّرها|Wijzigen|Change it
+حذف الحساب|Account verwijderen|Delete account
+يُحذف الحساب وكل ما فيه نهائيًا: المسابقات والطلاب والنتائج. لا يمكن التراجع.|Je account en alles erin wordt voorgoed verwijderd: quizzen, leerlingen en resultaten. Dit kan niet ongedaan worden gemaakt.|The account and everything in it is deleted for good: quizzes, students and results. This cannot be undone.
+احذف حسابي|Verwijder mijn account|Delete my account
+تغيّرت كلمة السر. خرج حسابك من الأجهزة الأخرى.|Wachtwoord gewijzigd. Je bent op andere apparaten uitgelogd.|Password changed. You are signed out on other devices.
+حُذف حسابك وكل بياناته.|Je account en alle gegevens zijn verwijderd.|Your account and all its data are deleted.
+حسابات المعلمين|Lerarenaccounts|Teacher accounts
+من نسي كلمة السر، انسخ له رابطًا وأرسله. يعمل الرابط مرة واحدة ولمدة يوم.|Is iemand het wachtwoord vergeten? Kopieer een link en stuur die op. De link werkt één keer en is een dag geldig.|If someone forgot their password, copy a link and send it to them. It works once and lasts one day.
+رابط كلمة سر جديدة|Link voor nieuw wachtwoord|New password link
+لم ينشئ أحد حسابًا بعد.|Er zijn nog geen accounts.|No accounts yet.
+نُسخ الرابط. أرسله لصاحب الحساب فقط.|Link gekopieerd. Stuur hem alleen naar de eigenaar van het account.|Link copied. Send it only to the account owner.
+كلمة سر جديدة|Nieuw wachtwoord|New password
+احفظها وادخل|Opslaan en inloggen|Save and sign in
+حساب جديد|Nieuw account|New account
+إنشاء حساب|Account maken|Create account
+أنشئ حسابي|Maak mijn account|Create my account
+الإيميل أو اسم المستخدم|E-mailadres of gebruikersnaam|Email or username
+ثمانية أحرف على الأقل. لا تستعمل كلمة سر إيميلك.|Minstens acht tekens. Gebruik niet het wachtwoord van je e-mail.|At least eight characters. Do not use your email password.
+الحساب للمعلمين والأهل. الطلاب يلعبون بلا حساب.|Accounts zijn voor leraren en ouders. Leerlingen spelen zonder account.|Accounts are for teachers and parents. Students play without one.
+نسيت كلمة السر؟ اطلب رابطًا جديدًا من مدير الموقع.|Wachtwoord vergeten? Vraag de beheerder om een nieuwe link.|Forgot your password? Ask the site admin for a new link.
+لكل طالب اسم ورقم سري من أربعة أرقام يكتبهما عند الدخول. تُحفظ إجاباته ونقاطه من كل مسابقة. كل شيء محفوظ في حسابك.|Elke leerling heeft een naam en een geheim nummer van vier cijfers om mee in te loggen. Antwoorden en punten van elke quiz worden bewaard. Alles staat in je account.|Each student has a name and a four-digit secret number to sign in with. Answers and points from every quiz are kept. Everything is saved in your account.
+إن دخل المعلم بحساب إيميل، تُحفظ قائمة الطلاب وإجاباتهم ونتائجهم في حسابه. وإلا فتبقى في متصفحه فقط. ويستطيع حذفها متى شاء.|Logt de leraar in met een e-mailaccount, dan staan de leerlingenlijst, antwoorden en resultaten in dat account. Anders blijven ze alleen in de browser. De leraar kan ze altijd verwijderen.|If the teacher signs in with an email account, the student list, answers and results are kept in that account. Otherwise they stay only in the browser. The teacher can delete them at any time.
+حساب المعلم|Account van de leraar|Teacher account
+نحفظ الإيميل وبصمة مشفّرة لكلمة السر، لا كلمة السر نفسها. يرى مدير الموقع قائمة الإيميلات ليساعد من نسي كلمة السر.|We bewaren het e-mailadres en een versleutelde afdruk van het wachtwoord, niet het wachtwoord zelf. De beheerder ziet de lijst met e-mailadressen om te helpen bij een vergeten wachtwoord.|We store the email address and a one-way hash of the password, never the password itself. The site admin can see the list of emails to help with forgotten passwords.
+يستطيع المعلم حذف حسابه وكل ما فيه بنفسه من صفحة «حسابي».|De leraar kan het account en alles erin zelf verwijderen via ‘Mijn account’.|Teachers can delete their account and everything in it themselves from “My account”.
 صفحة الطلاب|Pagina voor leerlingen|Student page
 رقمك السري|Je geheime nummer|Your secret number
 إن كان لك حساب|als je een account hebt|if you have an account
@@ -420,6 +478,6 @@ for (const [l, t, n] of [['ar', 'ع', 'العربية'], ['nl', 'NL', 'Nederland
 document.querySelector('#mute').before(lg);
 new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') text(m.target); else if (m.type === 'attributes') attr(m.target, m.attributeName); else m.addedNodes.forEach(walk); } dua(); }).observe(document.body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: NAMES});
 const cx = s => tr(String(s ?? ''), ['qz']);
-self.LX = {cx, quiz: z => ({...z, t: cx(z.t), qs: z.qs.map(x => ({...x, q: cx(x.q), o: x.o.map(cx)}))})};
+self.LX = {cx, ui: s => tr(s, ['ui']), quiz: z => ({...z, t: cx(z.t), qs: z.qs.map(x => ({...x, q: cx(x.q), o: x.o.map(cx)}))})};
 set(lang);
 }
