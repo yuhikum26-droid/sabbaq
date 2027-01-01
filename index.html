@@ -132,10 +132,11 @@ self.live={join:(code,host,hold)=>new Promise((ok,no)=>{
  const fire=()=>fs.forEach(f=>f.h({peers:[...peers.values()]})),end=()=>{dead=true;fs.forEach(f=>f.e?.())};
  const api={peers:()=>[...peers.values()],onPeers(h,e){fs.add({h,e});setTimeout(fire)},
   async presence(p){mine={...mine,...p};if(ws.readyState===1&&me)ws.send(JSON.stringify({t:'p',p:mine}))},
-  async leave(){dead=true;fs.clear();clearTimeout(to);removeEventListener('visibilitychange',back,true);ws.close()}};
+  async leave(){dead=true;fs.clear();clearTimeout(to);removeEventListener('visibilitychange',back,true);if(ws.readyState===1)ws.send('{"t":"bye"}');ws.close()}};
  const open=()=>{const w=ws=new WebSocket(location.origin.replace(/^http/,'ws')+'/ws');me=null;
   w.onopen=()=>w.send(JSON.stringify({t:'join',code,host:host?key:undefined,wait:hold?1:undefined}));
   w.onmessage=e=>{if(w!==ws)return;const m=JSON.parse(e.data);
+   if(m.t==='no'){const f=w.onclose;w.onclose=null;f({code:m.code});return w.close()}
    if(m.t==='in'){me=m.peer;wait=500;peers.clear();if(!opened){opened=true;ok(api)}if(Object.keys(mine).length)w.send(JSON.stringify({t:'p',p:mine}))}
    if(m.t==='p')peers.set(m.peer,{peer:m.peer,presence:m.p});if(m.t==='bye')peers.delete(m.peer);fire()};
   w.onclose=e=>{if(w!==ws||dead)return;if(!opened&&e.code>=4400||[4401,4409,4410].includes(e.code)){end();return no(e.code)}

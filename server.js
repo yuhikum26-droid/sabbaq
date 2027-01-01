@@ -59,6 +59,9 @@ const MAX_ROOMS = 500, MAX_PLAYERS = 60, KEEP = 30 * 60e3;
 let next = 0;
 const send = (ws, m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
 
+// بعض الاستضافات تؤخّر إشارة الإغلاق، فنرسل السبب رسالةً عادية قبلها
+const no = (ws, code) => { send(ws, {t: 'no', code}); ws.close(code); };
+
 const wss = new WebSocketServer({server, path: '/ws', maxPayload: 16384});
 wss.on('connection', (ws, req) => {
   let room = null, host = false, n = 0;
@@ -68,23 +71,23 @@ wss.on('connection', (ws, req) => {
   ws.on('error', () => {});
   ws.on('message', raw => {
     ws.alive = true;
-    if (++n > 40) return ws.close(4429);
+    if (++n > 40) return no(ws, 4429);
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (!room) {
       const code = String(m.code);
-      if (m.t !== 'join' || !/^\d{6}$/.test(code)) return ws.close(4400);
+      if (m.t !== 'join' || !/^\d{6}$/.test(code)) return no(ws, 4400);
       let r = rooms.get(code);
       if (m.host) {
-        if (!inside(req) || (PASS && !ours(req))) return ws.close(4401);
+        if (!inside(req) || (PASS && !ours(req))) return no(ws, 4401);
         const key = String(m.host).slice(0, 80);
-        if (r && r.key !== key) { if (r.host || (r.key && Date.now() - r.gone < 60e3)) return ws.close(4409); r.key = key; }
-        if (!r) { if (rooms.size >= MAX_ROOMS) return ws.close(4503); rooms.set(code, r = {key, host: null, players: new Map(), gone: 0}); }
+        if (r && r.key !== key) { if (r.host || (r.key && Date.now() - r.gone < 60e3)) return no(ws, 4409); r.key = key; }
+        if (!r) { if (rooms.size >= MAX_ROOMS) return no(ws, 4503); rooms.set(code, r = {key, host: null, players: new Map(), gone: 0}); }
         const old = r.host; r.host = {ws, peer, p: {}}; r.gone = 0; host = true;
-        if (old) { r.players.forEach(x => send(x.ws, {t: 'bye', peer: old.peer})); old.ws.close(4410); }
+        if (old) { r.players.forEach(x => send(x.ws, {t: 'bye', peer: old.peer})); no(old.ws, 4410); }
       } else {
-        if (!r) { if (!m.wait || rooms.size >= MAX_ROOMS) return ws.close(4404); rooms.set(code, r = {key: null, host: null, players: new Map(), gone: Date.now()}); }
-        if (r.players.size >= MAX_PLAYERS) return ws.close(4403);
+        if (!r) { if (!m.wait || rooms.size >= MAX_ROOMS) return no(ws, 4404); rooms.set(code, r = {key: null, host: null, players: new Map(), gone: Date.now()}); }
+        if (r.players.size >= MAX_PLAYERS) return no(ws, 4403);
         r.players.set(peer, {ws, peer, p: {}});
       }
       room = r; send(ws, {t: 'in', peer});
@@ -92,6 +95,7 @@ wss.on('connection', (ws, req) => {
       else if (r.host) send(ws, {t: 'p', peer: r.host.peer, p: r.host.p});
       return;
     }
+    if (m.t === 'bye') { left(); return ws.terminate(); }
     if (m.t !== 'p' || !m.p || typeof m.p !== 'object') return;
     if (host) {
       if (room.host?.ws !== ws) return;
@@ -104,16 +108,18 @@ wss.on('connection', (ws, req) => {
     }
   });
   ws.on('pong', () => { ws.alive = true; });
-  ws.on('close', () => {
+  let out = false;
+  const left = () => {
     clearInterval(budget); clearTimeout(hello);
-    if (!room) return;
+    if (!room || out) return; out = true;
     if (host) { if (room.host?.ws === ws) { room.host = null; room.gone = Date.now(); room.players.forEach(x => send(x.ws, {t: 'bye', peer})); } }
     else if (room.players.delete(peer)) send(room.host?.ws, {t: 'bye', peer});
-  });
+  };
+  ws.on('close', left);
 });
 setInterval(() => {
   for (const ws of wss.clients) { if (!ws.alive) ws.terminate(); else { ws.alive = false; ws.ping(); } }
-  for (const [c, r] of rooms) if (r.gone && Date.now() - r.gone > KEEP) { r.players.forEach(x => x.ws.close(4404)); rooms.delete(c); }
+  for (const [c, r] of rooms) if (r.gone && Date.now() - r.gone > KEEP) { r.players.forEach(x => no(x.ws, 4404)); rooms.delete(c); }
 }, 15000);
 
 server.listen(PORT, () => console.log(`سبّاق يعمل:\n  المعلم:  http://localhost:${PORT}/host\n  الطلاب:  ${lan() ? `http://${lan()}:${PORT}` : ''}`));
