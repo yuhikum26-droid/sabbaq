@@ -132,6 +132,14 @@ const UI = `
 أضف الطالب|Leerling toevoegen|Add student
 الرقم السري|Geheim nummer|Secret number
 رقم جديد|Nieuw nummer|New number
+أضف|Toevoegen|Add
+اسم الطالب، أو عدة أسماء: كل اسم في سطر|Naam van de leerling, of meer namen: één per regel|Student name, or several names: one per line
+رقم سري واحد للجميع|Eén geheim nummer voor iedereen|One secret number for everyone
+طبّقه على الجميع|Voor iedereen instellen|Apply to everyone
+رقم مختلف لكل طالب|Ander nummer per leerling|Different number per student
+اكتب أربعة أرقام.|Vul vier cijfers in.|Enter four digits.
+صار الرقم واحدًا لكل الطلاب.|Alle leerlingen hebben nu hetzelfde nummer.|All students now have the same number.
+بعض الأسماء موجودة من قبل. أضف حرفًا أو لقبًا للتمييز.|Sommige namen bestaan al. Voeg een letter of achternaam toe.|Some names already exist. Add a letter or last name.
 لم تضف أي طالب بعد.|Je hebt nog geen leerlingen toegevoegd.|You have not added any students yet.
 أضف الطلاب أولًا، وإلا فلن يستطيع أحد الدخول.|Voeg eerst leerlingen toe, anders kan niemand meedoen.|Add students first, otherwise nobody can join.
 هذا الاسم موجود. أضف حرفًا أو لقبًا للتمييز.|Deze naam bestaat al. Voeg een letter of achternaam toe.|This name already exists. Add a letter or last name.
