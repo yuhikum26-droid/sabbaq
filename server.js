@@ -83,7 +83,7 @@ const server = http.createServer((req, res) => {
 
 // غرفة = {key, host, players, gone}. اللاعب لا يرى بيانات غيره من اللاعبين: كل شيء يمر عبر المضيف.
 const rooms = new Map();
-const FIXED = '472915'; // رمز مسابقة الصلاة الثابت، لمدير الموقع فقط
+const FIXED = ['472915', '583026']; // رموز مسابقتي الصلاة الثابتة، لمدير الموقع فقط
 const MAX_ROOMS = 500, MAX_PLAYERS = 60, KEEP = 30 * 60e3;
 let next = 0;
 const send = (ws, m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
@@ -109,7 +109,7 @@ wss.on('connection', (ws, req) => {
       let r = rooms.get(code);
       if (m.host) {
         const by = inside(req); if (!by || (PASS && !ours(req))) return no(ws, 4401);
-        if (!by.admin && (code === FIXED || [...rooms].filter(([c, x]) => x.by === by.id && c !== code && x.host).length >= 3)) return no(ws, 4409);
+        if (!by.admin && (FIXED.includes(code) || [...rooms].filter(([c, x]) => x.by === by.id && c !== code && x.host).length >= 3)) return no(ws, 4409);
         const key = String(m.host).slice(0, 80);
         if (r && r.key !== key) { if (r.host || (r.key && Date.now() - r.gone < 60e3)) return no(ws, 4409); r.key = key; }
         if (!r) { if (rooms.size >= MAX_ROOMS) return no(ws, 4503); rooms.set(code, r = {key, host: null, players: new Map(), gone: 0}); }

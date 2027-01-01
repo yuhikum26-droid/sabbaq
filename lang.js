@@ -508,6 +508,75 @@ const QZ = `
 الكعبة|De Kaaba|The Kaaba
 المسجد الأقصى|De Al-Aqsa-moskee|Al-Aqsa Mosque
 الكرة الأرضية|De aarde|The Earth
+فقه الصلاة: المستوى الثاني|Het gebed (fiqh): niveau 2|The prayer (fiqh): level 2
+ما معنى كلمة «الفقه»؟|Wat betekent het woord ‘fiqh’?|What does the word “fiqh” mean?
+الفهم|Begrijpen|Understanding
+السفر|Reizen|Travelling
+الكتابة|Schrijven|Writing
+النوم|Slapen|Sleeping
+رتّب كما تعلّمنا مع عبدالله.|Zet op volgorde, zoals we met Abdullah leerden.|Put in order, as we learned with Abdullah.
+أتعلّم|Ik leer|I learn
+أعمل بما تعلّمت|Ik doe wat ik leerde|I do what I learned
+أعلّم غيري|Ik leer het anderen|I teach others
+يجوز أن نتوضأ بماء البحر.|Je mag woedoe doen met zeewater.|You may make wudu with sea water.
+لم أجد ماءً أتوضأ به. ماذا أفعل؟|Ik vind geen water voor woedoe. Wat doe ik?|I cannot find water for wudu. What do I do?
+أترك الصلاة|Ik sla het gebed over|I skip the prayer
+أتيمم|Ik doe tayammoem|I make tayammum
+أصلي بلا طهارة|Ik bid zonder reiniging|I pray without purification
+أنتظر إلى الغد|Ik wacht tot morgen|I wait until tomorrow
+بعد النية والتسمية، ما أول ما أغسله في الوضوء؟|Na de intentie en ‘bismillah’: wat was ik als eerste bij woedoe?|After the intention and “bismillah”, what do I wash first in wudu?
+الوجه|Het gezicht|The face
+القدمان|De voeten|The feet
+الكفان|De handen|The hands
+الذراعان|De armen|The arms
+كم عقدة يعقدها الشيطان على رأس النائم؟|Hoeveel knopen legt de duivel op het hoofd van wie slaapt?|How many knots does the devil tie on a sleeper’s head?
+رتّب ما يحلّ عُقد الشيطان في الصباح.|Wat maakt ’s ochtends de knopen van de duivel los? Zet op volgorde.|What unties the devil’s knots in the morning? Put in order.
+ذكر الله|Allah gedenken|Remembering Allah
+الوضوء|Woedoe|Wudu
+الصلاة|Het gebed|The prayer
+ما الذي ينقض الوضوء؟|Wat verbreekt de woedoe?|What breaks wudu?
+أكل لحم الغنم|Schapenvlees eten|Eating lamb
+النعاس الخفيف|Een beetje slaperig zijn|Feeling a little sleepy
+النوم العميق|Diep slapen|Deep sleep
+الابتسامة|Glimlachen|Smiling
+إذا شككتُ هل انتقض وضوئي، أترك صلاتي فورًا.|Als ik twijfel of mijn woedoe verbroken is, stop ik meteen met bidden.|If I am unsure whether my wudu broke, I stop praying at once.
+سمع النبي ﷺ صوت نعليه في الجنة. من هو؟|De Profeet ﷺ hoorde zijn sandalen in het paradijs. Wie is hij?|The Prophet ﷺ heard his sandals in Paradise. Who is he?
+عثمان بن عفان|Oethman ibn Affan|Uthman ibn Affan
+أبو هريرة|Aboe Hoerayra|Abu Hurayrah
+عبدالله بن مسعود|Abdullah ibn Mas‘oed|Abdullah ibn Mas‘ud
+بلال بن رباح|Bilal ibn Rabah|Bilal ibn Rabah
+في أي رحلة فُرضت الصلاة؟|Op welke reis werd het gebed verplicht?|On which journey did prayer become obligatory?
+الهجرة إلى المدينة|De hidjra naar Medina|The Hijrah to Madinah
+الإسراء والمعراج|Al-Israa en al-Mi‘raadj|Al-Isra and al-Mi‘raj
+رحلة الحج|De hadj-reis|The Hajj journey
+رحلة الشتاء والصيف|De winter- en zomerreis|The winter and summer journey
+كم صلاة فُرضت أول مرة، قبل أن تصير خمسًا؟|Hoeveel gebeden waren er eerst verplicht, voordat het er vijf werden?|How many prayers were first made obligatory, before they became five?
+في أي صلاتين يقرأ الإمام سرًّا؟|Bij welke twee gebeden leest de imam zachtjes?|In which two prayers does the imam recite silently?
+الفجر والمغرب|Fajr en maghrib|Fajr and Maghrib
+المغرب والعشاء|Maghrib en isha|Maghrib and Isha
+الظهر والعصر|Dhohr en asr|Dhuhr and Asr
+العشاء والفجر|Isha en fajr|Isha and Fajr
+رتّب من الأقل ركعات إلى الأكثر.|Zet op volgorde: van weinig naar veel rak‘aat.|Put in order from fewest to most rak‘ahs.
+العشاء|Isha|Isha
+أين تكون نية الصلاة؟|Waar is de intentie voor het gebed?|Where is the intention for prayer?
+في القلب|In het hart|In the heart
+على اللسان|Op de tong|On the tongue
+في اليدين|In de handen|In the hands
+على ورقة|Op papier|On paper
+أي حركة من الصلاة تختبئ في الصورة؟|Welke houding van het gebed zit verstopt in de foto?|Which prayer position is hiding in the picture?
+السجود|Soedjoed|Sujud
+التشهد|Tashahhoed|Tashahhud
+الركوع|Roekoe|Ruku
+التسليم|Tasliem|Taslim
+على كم عضو نسجد؟|Op hoeveel lichaamsdelen doen we soedjoed?|On how many body parts do we make sujud?
+إذا ابتسمتُ في صلاتي بلا صوت، بطلت صلاتي.|Als ik stil glimlach tijdens het bidden, is mijn gebed ongeldig.|If I smile silently while praying, my prayer is invalid.
+رتّب خطوات الصلاة.|Zet de stappen van het gebed op volgorde.|Put the steps of the prayer in order.
+تكبيرة الإحرام|De openingstakbier|The opening takbir
+قراءة الفاتحة|Al-Faatiha lezen|Reciting al-Fatihah
+صلّى رجل مستعجلًا، فقال له النبي ﷺ: «ارجع فصلِّ». ماذا كان ينقص صلاته؟|Een man bad gehaast. De Profeet ﷺ zei: ‘Ga terug en bid.’ Wat ontbrak er?|A man prayed in a hurry. The Prophet ﷺ said: “Go back and pray.” What was missing?
+الأذان|De adhaan|The adhan
+الطمأنينة|Rust in elke houding|Calmness in each position
+السلام|De salaam|The salam
 الخفاش من الطيور.|Een vleermuis is een vogel.|A bat is a bird.
 ما الغاز الذي تمتصه النباتات من الهواء لصنع غذائها؟|Welk gas halen planten uit de lucht om hun voedsel te maken?|Which gas do plants take from the air to make their food?
 الأكسجين|Zuurstof|Oxygen
