@@ -122,6 +122,7 @@ main{flex:1;display:flex;flex-direction:column}
 <main id="app"></main>
 <div id="toast" role="status" hidden></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="cut"><rect width="80" height="64"/></clipPath></svg>
+<script src="/lang.js"></script>
 <script src="/qrcode.js"></script>
 <script>
 {
@@ -278,7 +279,7 @@ const drawLib=()=>{const e=$('#lib');if(!e)return;const rowOf=(z,own)=>`<div cla
  e.innerHTML=lib.map(z=>rowOf(z,1)).join('')+SAMPLES.map(z=>rowOf(z,0)).join('');
  e.onclick=v=>{const b=v.target.closest('[data-d]');if(!b)return;const id=b.closest('.quiz').dataset.id,z=lib.find(x=>x.id===id)||SAMPLES.find(x=>x.id===id),d=b.dataset.d;if(!z)return;
   if(d==='play'){const p=problem(z);p?toast(p,'تعديل',()=>edit(z)):setup(z)}
-  if(d==='edit'){if(lib.includes(z))edit(z);else{const c={id:'q'+Date.now().toString(36)+uid(),...fix(z)};save(c);edit(c)}}
+  if(d==='edit'){if(lib.includes(z))edit(z);else{const c={id:'q'+Date.now().toString(36)+uid(),...fix(LX.quiz(z))};save(c);edit(c)}}
   if(d==='del'){drop(z);drawLib();toast('حُذفت المسابقة.','تراجع',()=>{save(z);if(view==='home')drawLib()})}}};
 const blank=()=>({q:'',o:['','','',''],k:[],s:20});
 const edit=z=>{cur=z;T.set('view',z.id);show('edit',`<div class="edit"><div class="wrap"><div class="row"><button id="back">رجوع</button><span class="grow note">يُحفظ تلقائيًا</span><button id="play" class="go">ابدأ</button></div>
@@ -306,7 +307,7 @@ let teams=L.get('teams',[{n:'الفريق الأول',a:0},{n:'الفريق ال
 const setup=z=>{const mix=L.get('mix',false);show('setup',`<div class="wrap stage"><h1 class="big" dir="auto">${esc(z.t||'بلا عنوان')}</h1><div class="setup"><h2>كل لاعب من جهازه</h2><p class="note">يمسح اللاعب رمز QR أو يفتح الرابط، يكتب اسمه، ويلعب. لا يحتاج إلى حساب.</p><button id="net" class="go">افتح غرفة برمز</button></div>
 <div class="setup"><h2>شاشة واحدة للجميع</h2><p class="note">فرق تجيب باللمس على الشاشة نفسها، أو يسجّل المقدّم إجاباتها. فريق واحد يعني لعبًا فرديًا.</p><div id="tm" style="display:grid;gap:8px"></div><div class="row"><button id="ta">أضف فريقًا</button><span class="grow"></span><button id="loc" class="go">ابدأ هنا</button></div></div>
 <label class="chk" style="justify-content:center"><input type="checkbox" id="mix"${mix?' checked':''}>اخلط ترتيب الأسئلة والخيارات</label><button id="back" class="txt">رجوع</button></div>`);
- const dt=()=>{$('#tm').innerHTML=teams.map((t,i)=>`<div class="row" style="flex-wrap:nowrap"><button data-v="a" data-i="${i}" aria-label="غيّر المتسابق" style="padding:2px 6px;flex:none">${an(t.a,'','','width="48" height="38"')}</button><input id="t${i}" data-i="${i}" maxlength="16" aria-label="اسم الفريق ${i+1}" value="${esc(t.n)}"><button data-v="x" data-i="${i}" class="txt" ${teams.length<2?'disabled':''}>حذف</button></div>`).join('');$('#ta').disabled=teams.length>=6;L.set('teams',teams)};dt();
+ const dt=()=>{$('#tm').innerHTML=teams.map((t,i)=>`<div class="row" style="flex-wrap:nowrap"><button data-v="a" data-i="${i}" aria-label="غيّر المتسابق" style="padding:2px 6px;flex:none">${an(t.a,'','','width="48" height="38"')}</button><input id="t${i}" data-i="${i}" maxlength="16" aria-label="اسم الفريق ${i+1}" value="${esc(LX.cx(t.n))}"><button data-v="x" data-i="${i}" class="txt" ${teams.length<2?'disabled':''}>حذف</button></div>`).join('');$('#ta').disabled=teams.length>=6;L.set('teams',teams)};dt();
  $('#tm').oninput=e=>{teams[e.target.dataset.i].n=e.target.value;L.set('teams',teams)};
  $('#tm').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const i=+b.dataset.i;if(b.dataset.v==='a')teams[i].a=(teams[i].a+1)%8;else teams.splice(i,1);dt()};
  on('#ta',()=>{const f=[0,1,2,3,4,5,6,7].find(a=>!teams.some(t=>t.a===a));teams.push({n:'فريق '+AN[f][0],a:f});dt()});

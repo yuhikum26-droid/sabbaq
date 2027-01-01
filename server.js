@@ -16,7 +16,7 @@ for (const [k, w] of [['amiri', 400], ['lalezar', 400], ['readex-pro', 400], ['r
   const n = `${k}-${s}-${w}-normal.woff2`;
   files['/' + n] = read(`node_modules/@fontsource/${k}/files/${n}`, 'font/woff2');
 }
-for (const n of ['animals.js', 'scenes.js']) files['/' + n] = read(n, 'text/javascript; charset=utf-8');
+for (const n of ['animals.js', 'scenes.js', 'lang.js']) files['/' + n] = read(n, 'text/javascript; charset=utf-8');
 for (const n of ['three.module.min.js', 'three.core.min.js']) files['/' + n] = {...read('node_modules/three/build/' + n, 'text/javascript; charset=utf-8'), keep: true};
 const lan = () => Object.values(os.networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)?.address;
 
