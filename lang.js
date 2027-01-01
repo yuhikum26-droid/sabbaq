@@ -151,6 +151,11 @@ const UI = `
 الرقم السري|Geheim nummer|Secret number
 رقم جديد|Nieuw nummer|New number
 الخصوصية|Privacy|Privacy
+لتغيير رقم طالب، اضغط على رقمه واكتب الرقم الجديد.|Wil je een nummer wijzigen? Tik op het nummer van de leerling en typ het nieuwe nummer.|To change a student’s number, tap it and type the new one.
+أرقام جديدة للجميع|Nieuwe nummers voor iedereen|New numbers for everyone
+حُفظ الرقم الجديد.|Nieuw nummer bewaard.|New number saved.
+الرقم السري أربعة أرقام. بقي الرقم القديم.|Een geheim nummer heeft vier cijfers. Het oude nummer blijft staan.|The secret number has four digits. The old number was kept.
+صار لكل طالب رقم جديد. انسخ القائمة وأرسل لكل طالب رقمه.|Elke leerling heeft een nieuw nummer. Kopieer de lijst en geef elke leerling zijn nummer.|Every student has a new number. Copy the list and give each student their number.
 اختر الإجابة|Kies het antwoord|Pick the answer
 اختر الإجابة الصحيحة بسرعة.|Kies snel het goede antwoord.|Pick the right answer, fast.
 صح أم خطأ؟|Waar of niet waar?|True or false?

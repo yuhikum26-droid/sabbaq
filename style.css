@@ -111,3 +111,7 @@ body[data-v=client][data-m=near]{background:linear-gradient(#f0a02c,#d97a12) fix
 .tys{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);border-radius:18px;padding:5px;width:fit-content;max-width:100%}.tys button{min-height:40px;padding:6px 16px;font-size:15px;box-shadow:none;background:none}.tys button[aria-pressed=true]{background:var(--kc);color:#fff}.tys button::before{display:none}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.nums label{font-weight:600;font-size:15px}.opt .md{font-size:18px}label.opt{min-height:56px;font:24px/1 var(--disp)}.opt input[type=radio]{width:26px;height:26px;min-height:0;accent-color:var(--sun)}.opt:has(input[type=radio]:checked){box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
 .gz{margin-bottom:22px}.play:has(.sld) .vis{flex:1}
 .team{flex-wrap:wrap}.team b{flex:1 0 5em}
+.pw{direction:ltr}.pw input{padding-right:116px}.pw button{max-width:106px}
+.pn{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}input.pin{width:96px;min-height:44px;text-align:center;letter-spacing:.12em;border:1.5px solid #e2d3b2;color:var(--ink);cursor:text}@media(hover:hover){input.pin:hover{border-color:var(--c1)}}
+.pn span{white-space:nowrap}
+.pn,.pn>*{flex:none}
