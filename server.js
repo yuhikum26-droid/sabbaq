@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import crypto from 'node:crypto';
 import {WebSocketServer} from 'ws';
 
 const PORT = process.env.PORT || 3000;
@@ -19,8 +20,28 @@ for (const n of ['animals.js', 'scenes.js']) files['/' + n] = read(n, 'text/java
 for (const n of ['three.module.min.js', 'three.core.min.js']) files['/' + n] = {...read('node_modules/three/build/' + n, 'text/javascript; charset=utf-8'), keep: true};
 const lan = () => Object.values(os.networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)?.address;
 
+// حساب المعلم: اسم المستخدم وكلمة السر من متغيرات البيئة ADMIN_USER و ADMIN_PASSWORD. بلا كلمة سر تبقى صفحة المعلم مفتوحة.
+const USER = process.env.ADMIN_USER || 'admin', PASS = process.env.ADMIN_PASSWORD || '', DAYS = 30;
+const hash = s => crypto.createHash('sha256').update(String(s)).digest(), same = (a, b) => crypto.timingSafeEqual(hash(a), hash(b));
+const sign = exp => crypto.createHmac('sha256', hash('sabbaq:' + PASS)).update(String(exp)).digest('hex');
+const inside = req => { if (!PASS) return true; const [exp, mac] = (/(?:^|; )sid=([^;]+)/.exec(req.headers.cookie || '')?.[1] || '').split('.'); return !!mac && +exp > Date.now() && same(mac, sign(exp)); };
+const ours = req => { try { return new URL(req.headers.origin).host === req.headers.host; } catch { return false; } };
+let fails = []; // أوقات المحاولات الخاطئة: [الوقت، العنوان]
+const account = (req, res, p) => {
+  const json = (code, o) => { res.statusCode = code; res.setHeader('Content-Type', 'application/json'); res.setHeader('Cache-Control', 'no-store'); res.end(JSON.stringify(o)); };
+  const cookie = (v, age) => res.setHeader('Set-Cookie', `sid=${v}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${age}${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}`);
+  if (p === '/me') return json(200, {lock: !!PASS, in: inside(req)});
+  if (req.method !== 'POST' || !ours(req)) return json(403, {});
+  if (p === '/logout') { cookie('', 0); return json(200, {}); }
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress).split(',')[0].trim(); fails = fails.filter(f => Date.now() - f[0] < 6e5);
+  if (fails.length >= 200 || fails.filter(f => f[1] === ip).length >= 8) return json(429, {});
+  let body = ''; req.on('data', d => { body += d; if (body.length > 2000) req.destroy(); });
+  req.on('end', () => { let m; try { m = JSON.parse(body); } catch { return json(400, {}); } const ok = PASS && same(String(m?.u).toLowerCase(), USER.toLowerCase()) & same(m?.p, PASS); if (!ok) { fails.push([Date.now(), ip]); return json(401, {}); } const exp = Date.now() + DAYS * 864e5; cookie(exp + '.' + sign(exp), DAYS * 86400); json(200, {}); });
+};
+
 const server = http.createServer((req, res) => {
   const p = req.url.split('?')[0];
+  if (p === '/me' || p === '/login' || p === '/logout') return account(req, res, p);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   if (p === '/lan') return res.end(lan() ? `http://${lan()}:${PORT}` : '');
@@ -39,7 +60,7 @@ let next = 0;
 const send = (ws, m) => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
 
 const wss = new WebSocketServer({server, path: '/ws', maxPayload: 16384});
-wss.on('connection', ws => {
+wss.on('connection', (ws, req) => {
   let room = null, host = false, n = 0;
   const peer = 'p' + (++next), budget = setInterval(() => { n = 0; }, 1000);
   const hello = setTimeout(() => { if (!room) ws.close(); }, 10000);
@@ -55,6 +76,7 @@ wss.on('connection', ws => {
       if (m.t !== 'join' || !/^\d{6}$/.test(code)) return ws.close(4400);
       let r = rooms.get(code);
       if (m.host) {
+        if (!inside(req) || (PASS && !ours(req))) return ws.close(4401);
         const key = String(m.host).slice(0, 80);
         if (r && r.key !== key) { if (r.host || (r.key && Date.now() - r.gone < 60e3)) return ws.close(4409); r.key = key; }
         if (!r) { if (rooms.size >= MAX_ROOMS) return ws.close(4503); rooms.set(code, r = {key, host: null, players: new Map(), gone: 0}); }
