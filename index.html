@@ -245,7 +245,7 @@ const sfx=(()=>{let nb;const env=(t,a,d,v)=>{const g=ac.createGain();g.gain.setV
   ()=>voice([[0,290],[.12,520],[.5,620],[.95,420]],1,.34,2300,24,12),
   ()=>{voice([[0,430],[.08,490],[.42,390]],.42,.28,1700,38,18);[.5,.6].forEach(d=>tone(150,70,d,.06,.4))},
   ()=>voice([[0,500],[.16,870],[.38,810],[.75,420]],.75,.28,2300,9,7)];
- const FX={...Object.fromEntries(ANI.map((f,i)=>['a'+i,f])),pop:()=>tone(320,760,0,.09,.3),click:()=>tone(900,500,0,.06,.25),tick:s=>{const v=s>10?.2:.2+(10-s)*.09,hi=s%2,one=(at,k)=>{hiss(hi?2700:1900,hi?2500:1750,5,at,.035,v*k);tone(hi?1250:940,hi?1050:800,at,.055,v*k*.42)};one(0,1);if(s<=5)one(.5,.8);if(s<=3)tone(392,388,0,.14,v*.3,'triangle')},ring:()=>[0,.17,.34].forEach(d=>{tone(1568,1565,d,.3,.3);tone(2350,2346,d,.2,.12)}),whoosh:()=>hiss(300,2600,1.2,0,.45,.5),
+ const FX={...Object.fromEntries(ANI.map((f,i)=>['a'+i,f])),pop:()=>tone(320,760,0,.09,.3),click:()=>tone(900,500,0,.06,.25),tick:s=>{const v=s>10?.34:.34+(10-s)*.085,hi=s%2,one=(at,k)=>{hiss(hi?2700:1900,hi?2500:1750,5,at,.035,v*k);tone(hi?1250:940,hi?1050:800,at,.055,v*k*.42)};one(0,1);if(s<=5)one(.5,.8);if(s<=3)tone(392,388,0,.14,v*.3,'triangle')},ring:()=>[0,.17,.34].forEach(d=>{tone(1568,1565,d,.3,.3);tone(2350,2346,d,.2,.12)}),whoosh:()=>hiss(300,2600,1.2,0,.45,.5),
   ok:()=>{tone(1318,1316,0,.6,.24);tone(2640,2636,0,.35,.1);tone(3955,3950,0,.2,.05)},no:()=>tone(200,85,0,.35,.4,'triangle'),
   run:()=>{for(let i=0;i<5;i++)[0,.07,.15].forEach(d=>{hiss(500,180,1,i*.25+d,.05,.9,'lowpass');tone(130,60,i*.25+d,.07,.45)})},
   cheer:()=>{for(let i=0;i<110;i++){const a=Math.random()*2.8,f=900+Math.random()*1500;hiss(f,f*.9,1.1,a,.035,.4*(1-a/3.4))}}};
